@@ -8,7 +8,7 @@
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "/api/health.php"
+      "dest": "/api/index.php"
     }
   ]
 }
