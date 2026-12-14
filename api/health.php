@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Http\Request;
+
 header('Content-Type: application/json');
 
 try {
@@ -7,11 +9,18 @@ try {
 
     $app = require __DIR__ . '/../bootstrap/app.php';
 
-    echo json_encode([
-        'status' => 'success',
-        'message' => 'Laravel bootstrap berhasil',
-        'laravel' => $app->version(),
-    ]);
+    $request = Request::capture();
+
+    $kernel = $app->make(
+        Illuminate\Contracts\Http\Kernel::class
+    );
+
+    $response = $kernel->handle($request);
+
+    $response->send();
+
+    $kernel->terminate($request, $response);
+
 } catch (Throwable $e) {
     http_response_code(500);
 
